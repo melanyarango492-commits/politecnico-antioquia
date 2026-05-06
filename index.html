@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poltecnico de Antioquia</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Inter',sans-serif;
+background:#f5f7f6;
+color:#1a1a1a;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:white;
+box-shadow:0 4px 20px rgba(0,0,0,0.05);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{font-weight:700;font-size:20px;}
+.logo span{color:#f4c200;}
+
+nav button{
+background:none;
+border:none;
+margin:0 12px;
+cursor:pointer;
+font-weight:500;
+color:#333;
+}
+
+section{
+display:none;
+padding:60px 10%;
+animation:fade 0.5s;
+}
+.active{display:block;}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);} }
+
+.hero{text-align:center;}
+.hero img{width:100%;border-radius:20px;margin-top:20px;}
+
+.btn{background:#f4c200;border:none;padding:12px 25px;border-radius:10px;cursor:pointer;font-weight:600;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;margin-top:20px;}
+
+.card{background:white;padding:20px;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,0.08);transition:0.3s;}
+.card:hover{transform:translateY(-6px);}
+
+.card img{width:100%;border-radius:10px;margin-bottom:10px;}
+
+input,select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #ddd;
+}
+
+.notas{
+margin-top:15px;
+padding:15px;
+border-radius:10px;
+background:#f7f7f7;
+display:none;
+}
+
+footer{
+background:#1a1a1a;
+color:white;
+padding:40px 10%;
+margin-top:40px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.footer-grid h4{margin-bottom:10px;color:#f4c200;}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Poltecnico de <span>Antioquia</span></div>
+<nav>
+<button onclick="mostrar('inicio')">Inicio</button>
+<button onclick="mostrar('programas')">Programas</button>
+<button onclick="mostrar('noticias')">Noticias</button>
+<button onclick="mostrar('admisiones')">Admisiones</button>
+<button onclick="mostrar('estudiantes')">Estudiantes</button>
+<button onclick="mostrar('contacto')">Contacto</button>
+</nav>
+</header>
+
+<section id="inicio" class="active">
+<div class="hero">
+<h1>Bienvenido al Poltecnico de Antioquia</h1>
+<p>Formando profesionales con excelencia académica</p>
+<button class="btn" onclick="mostrar('admisiones')">Inscríbete ahora</button>
+<img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a">
+</div>
+</section>
+
+<section id="programas">
+<h2>Programas académicos</h2>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475">Ingeniería de Sistemas</div>
+<div class="card"><img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4">Administración</div>
+<div class="card"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40">Contaduría</div>
+<div class="card"><img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70">Diseño Gráfico</div>
+</div>
+</section>
+
+<section id="noticias">
+<h2>Noticias y eventos</h2>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b">Nuevo semestre académico inicia pronto</div>
+<div class="card"><img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b">Feria universitaria 2026</div>
+<div class="card"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644">Convenios internacionales activos</div>
+</div>
+</section>
+
+<section id="admisiones">
+<h2>Admisiones</h2>
+<div class="card">
+<input type="text" id="nombre" placeholder="Nombre completo">
+<input type="email" id="correo" placeholder="Correo electrónico">
+<select id="carrera">
+<option value="">Selecciona carrera</option>
+<option>Ingeniería de Sistemas</option>
+<option>Administración</option>
+<option>Contaduría</option>
+<option>Diseño Gráfico</option>
+</select>
+<button class="btn" onclick="inscribir()">Enviar inscripción</button>
+<p id="msg"></p>
+</div>
+</section>
+
+<section id="estudiantes">
+<h2>Consulta de estudiante</h2>
+<div class="card">
+<input type="text" id="est" placeholder="Nombre del estudiante" oninput="mostrarNotas()">
+<div id="notas" class="notas"></div>
+</div>
+</section>
+
+<section id="contacto">
+<h2>Contacto</h2>
+<div class="card">
+<p><strong>Correo:</strong> contacto@poli.edu.co</p>
+<p><strong>Teléfono:</strong> +57 300 1234567</p>
+<p><strong>Dirección:</strong> Medellín, Antioquia</p>
+</div>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h4>Institución</h4>
+<p>Poltecnico de Antioquia</p>
+<p>Educación de calidad</p>
+</div>
+<div>
+<h4>Contacto</h4>
+<p>Email: contacto@poli.edu.co</p>
+<p>Tel: +57 300 1234567</p>
+</div>
+<div>
+<h4>Redes</h4>
+<p>Facebook</p>
+<p>Instagram</p>
+<p>Twitter</p>
+</div>
+</div>
+</footer>
+
+<script>
+function mostrar(sec){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(sec).classList.add("active");
+}
+
+function inscribir(){
+let n=document.getElementById("nombre").value;
+let c=document.getElementById("carrera").value;
+let correo=document.getElementById("correo").value;
+
+if(n && c && correo){
+document.getElementById("msg").innerText="Inscripción enviada correctamente 🎓";
+}
+}
+
+function mostrarNotas(){
+let nombre=document.getElementById("est").value;
+let cont=document.getElementById("notas");
+
+if(nombre.length > 2){
+let materias=["Matemáticas","Inglés","Programación","Bases de Datos"];
+let html="";
+
+materias.forEach(m=>{
+let nota=(Math.random()*2+3).toFixed(1);
+html+=`<p><strong>${m}:</strong> ${nota}</p>`;
+});
+
+cont.innerHTML=html;
+cont.style.display="block";
+}else{
+cont.style.display="none";
+}
+}
+</script>
+
+</body>
+</html>
